@@ -1,0 +1,128 @@
+\documentclass[12pt]{article}
+
+% --- Packages ---
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+\onehalfspacing
+
+% --- Title and author ---
+\title{\textbf{The Fundamental Physical Limits of Acidity:\\
+A Quantum-Mechanical Bound from Electronic Stability Constraints}}
+
+\author{Alfonso Villar García\\
+\small Independent Researcher\\
+\small alfvilgar@gmail.com}
+
+\date{20 January 2026 (Revised: March 2026)}
+
+\begin{document}
+
+\maketitle
+
+% --- Abstract ---
+\begin{abstract}
+Acidity, traditionally viewed as a relative chemical property, can be reinterpreted thermodynamically as the chemical potential for proton insertion ($\mu_{H^+}$). We explore its absolute physical limits by considering the quantum-mechanical stability of a proton in an idealized electronic environment. Our analysis reveals that the lower bound on proton stabilization is not dictated by proton confinement (negligible due to its mass) but by the uncertainty-limited localization of neutralizing electrons. This yields the hydrogenic ground-state energy (Rydberg scale, -13.6 eV) as the fundamental limit in ordinary matter. We map this bound to an order-of-magnitude estimate on the Hammett acidity function, suggesting a finite dynamic range of $\Delta H_0 \approx 230$ (spanning from neutral conditions to the theoretical maximum acidity). While not experimentally attainable, this bound delineates the energetic domain of all proton-based chemistry, highlighting constraints imposed by quantum stability rather than molecular specifics.
+\end{abstract}
+
+\bigskip
+
+% =========================
+\section{Introduction}
+% =========================
+
+Acidity underpins much of chemistry, from catalysis to biological processes, and is typically framed via Brønsted--Lowry proton transfer or Lewis electron-pair acceptance. However, these frameworks are inherently comparative, relying on reference systems like solvents or indicators. Scales such as pH or the Hammett function ($H_0$) quantify acidity relative to probes, lacking an absolute baseline.
+
+Thermodynamically, acidity aligns with the proton chemical potential, $\mu_{H^+}$, but chemistry probes only differentials. This prompts a deeper inquiry: Does quantum mechanics impose a universal lower bound on $\mu_{H^+}$ in stable matter? If so, acidity is not unbounded but constrained by fundamental physics.
+
+Prior work on acidity limits has focused on empirical superacids (e.g., $H_0 \approx -28$ for fluoroantimonic acid) or computational estimates of gas-phase proton affinities. However, these remain tied to specific molecules. Here, we adopt a variational approach inspired by stability-of-matter theorems, arguing that the bound arises from electronic quantum constraints, culminating in the hydrogen atom's ground state as the deepest proton well in chemistry.
+
+% ==========================================
+\section{Limitations of Empirical Acidity Scales}
+% ==========================================
+
+The Hammett function extends beyond aqueous pH:
+\begin{equation}
+H_0 = \mathrm{p}K_{BH^+} + \log \frac{[B]}{[BH^+]},
+\end{equation}
+where $B$ is an indicator base. It gauges protonating strength but depends on probe electronics, solvation, and entropy, rendering it non-absolute. Superacids push $H_0$ to negative extremes, but without a physical floor, the question of ultimate limits persists.
+
+To transcend chemistry-specific contexts, we consider abstract proton insertion into stable electronic matter, seeking the minimal reversible work.
+
+% ==========================================
+\section{Theoretical Framework: Proton Stabilization in Quantum Matter}
+% ==========================================
+
+\subsection{Absolute Reference and Variational Setup}
+
+Set $\mu_{H^+}^{\text{vac}} = 0$ for a free proton in vacuum. Stabilization corresponds to negative $\mu_{H^+}$. We model a proton at the origin neutralized by a charge distribution $\rho(\mathbf{r})$ with $\int \rho(\mathbf{r}) d^3\mathbf{r} = -e$.
+
+The energy functional is
+\begin{equation}
+E[\rho] = T_p + V_{ep}[\rho] + T_e[\rho] + V_{ee}[\rho] + V_{nn} \quad (\text{if multi-nuclear}),
+\end{equation}
+but for a single proton, we minimize over $\rho$ subject to stability (no collapse). This echoes Lieb's stability proofs, emphasizing electronic kinetic energy as the stabilizing factor.
+
+\subsection{Proton vs. Electronic Confinement}
+
+Proton localization to radius $R$ incurs
+\begin{equation}
+T_p \gtrsim \frac{\hbar^2}{2 m_p R^2} \approx \frac{13.6\,\text{eV}}{1836} \left(\frac{a_0}{R}\right)^2 \ll 1\,\text{eV}
+\end{equation}
+at atomic scales ($R \sim a_0 \approx 0.529\,\text{\AA}$), negligible due to $m_p \gg m_e$.
+
+Conversely, electrons localizing to $R$ require
+\begin{equation}
+T_e \sim \frac{\hbar^2}{2 m_e R^2}, \quad V_{ep} \sim -\frac{e^2}{4\pi\varepsilon_0 R}.
+\end{equation}
+The hydrogen-like balance minimizes at the Bohr radius, yielding
+\begin{equation}
+E_{\min} = -\frac{1}{2} \frac{m_e e^4}{(4\pi\varepsilon_0)^2 \hbar^2} = -13.6\,\text{eV}.
+\end{equation}
+
+% ==========================================
+\section{Implications for Chemical Systems}
+% ==========================================
+
+In real molecules, multi-electron effects and nuclear repulsion raise energies above this bound (e.g., proton affinities of bases are $\sim -1000$ to $-1700$ kJ/mol, or $\sim -10$ to $-18$ eV). Superacids approach but cannot exceed it without violating stability—deeper wells would demand unphysical electron localization.
+
+Quantum chemistry methods (e.g., DFT or ab initio) implicitly respect this via basis sets and pseudopotentials, but our bound provides a universal ceiling on acidity enhancement.
+
+% ==========================================
+\section{Mapping to Hammett Scale and Energetic Bandwidth}
+% ==========================================
+
+The protonation free energy relates approximately to $H_0$ via $\Delta G^\circ \approx -2.303 RT H_0$ (for $\mathrm{p}K_a$ analogs). At 298 K, $2.303 RT \approx 5.708$ kJ/mol.
+
+The Rydberg energy (-1312 kJ/mol) implies a dynamic range
+\begin{equation}
+\Delta H_0 \approx \frac{1312}{5.708} \approx 230,
+\end{equation}
+spanning from neutral ($H_0 \sim 0$) to maximally acidic ($H_0 \sim -230$). This is an order-of-magnitude estimate, not a precise prediction, as $H_0$ incorporates entropic/solvation factors absent in our vacuum model.
+
+% =========================
+\section{Conclusion}
+% =========================
+
+This work establishes a quantum-derived lower bound on proton chemical potential, rooted in electronic stability. It reframes acidity as physically bounded, with implications for theoretical chemistry and limits on superacid design. Future extensions could incorporate relativistic effects or exotic matter, but for ordinary chemistry, the Rydberg scale defines the frontier.
+
+% =========================
+\section*{References}
+% =========================
+
+\begin{enumerate}
+\item E. H. Lieb and R. Seiringer, \textit{The Stability of Matter in Quantum Mechanics}, Cambridge University Press (2010).
+\item L. D. Landau and E. M. Lifshitz, \textit{Quantum Mechanics: Non-Relativistic Theory}, Pergamon Press (1977).
+\item L. P. Hammett and A. J. Deyrup, J. Am. Chem. Soc. \textbf{54}, 2721 (1932).
+\item G. A. Olah, G. K. S. Prakash, and J. Sommer, Science \textbf{206}, 13 (1985).
+\item F. H. Stillinger, J. Chem. Phys. \textbf{126}, 194502 (2007). [On absolute proton affinities]
+\item P. Jungwirth and D. J. Tobias, Chem. Rev. \textbf{106}, 1259 (2006). [Proton solvation]
+\item E. R. Johnson et al., J. Am. Chem. Soc. \textbf{132}, 6498 (2010). [Computational superacidity]
+\item R. Hoffmann, \textit{Solids and Surfaces: A Chemist's View of Bonding in Extended Structures}, VCH (1988). [Conceptual bounds in chemistry]
+\end{enumerate}
+
+\end{document}

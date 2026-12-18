@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 410" role="img">
+<title>Grand-potential envelopes and their insertion gain</title>
+<rect width="665" height="410" fill="white"/>
+<path d="M163.57 52 V199 M163.57 252 V348" stroke="#b2b2b2" stroke-dasharray="3 4"/>
+<path d="M320.71 52 V199 M320.71 252 V348" stroke="#b2b2b2" stroke-dasharray="3 4"/>
+<path d="M415.00 52 V199 M415.00 252 V348" stroke="#b2b2b2" stroke-dasharray="3 4"/>
+<path d="M556.43 52 V199 M556.43 252 V348" stroke="#b2b2b2" stroke-dasharray="3 4"/>
+<path d="M572.14 52 V199 M572.14 252 V348" stroke="#b2b2b2" stroke-dasharray="3 4"/>
+<path d="M603.57 52 V199 M603.57 252 V348" stroke="#b2b2b2" stroke-dasharray="3 4"/>
+<path d="M85 52 V199 H635 M85 252 V348 H635" fill="none" stroke="#222"/>
+<text x="85" y="27" text-anchor="start" fill="#222" font-family="sans-serif" font-size="14">Grand potentials (Ha)</text>
+<text x="85" y="235" text-anchor="start" fill="#222" font-family="sans-serif" font-size="14">Insertion gain (Ha)</text>
+<text x="77" y="57.0" text-anchor="end" fill="#222" font-family="sans-serif" font-size="14">0</text>
+<text x="77" y="117.0" text-anchor="end" fill="#222" font-family="sans-serif" font-size="14">-1</text>
+<text x="77" y="177.0" text-anchor="end" fill="#222" font-family="sans-serif" font-size="14">-2</text>
+<text x="77" y="353.0" text-anchor="end" fill="#222" font-family="sans-serif" font-size="14">0</text>
+<text x="77" y="310.5" text-anchor="end" fill="#222" font-family="sans-serif" font-size="14">0.5</text>
+<text x="77" y="268.0" text-anchor="end" fill="#222" font-family="sans-serif" font-size="14">1</text>
+<path d="M163.57 348 v5" stroke="#222"/>
+<text x="163.57142857142856" y="371" text-anchor="middle" fill="#222" font-family="sans-serif" font-size="14">-1.5</text>
+<path d="M320.71 348 v5" stroke="#222"/>
+<text x="320.71428571428567" y="371" text-anchor="middle" fill="#222" font-family="sans-serif" font-size="14">-1</text>
+<path d="M477.86 348 v5" stroke="#222"/>
+<text x="477.8571428571429" y="371" text-anchor="middle" fill="#222" font-family="sans-serif" font-size="14">-0.5</text>
+<path d="M635.00 348 v5" stroke="#222"/>
+<text x="635.0" y="371" text-anchor="middle" fill="#222" font-family="sans-serif" font-size="14">0</text>
+<text x="360" y="397" text-anchor="middle" fill="#222" font-family="sans-serif" font-size="14">Electron chemical potential μ (Ha)</text>
+<polyline points="85.00,52.00 163.57,52.00 320.71,52.00 415.00,70.00 556.43,97.00 572.14,103.00 603.57,115.00 635.00,133.00" fill="none" stroke="#2458a0" stroke-width="2.5" stroke-dasharray="7 4"/>
+<path d="M345 23 h22" stroke="#2458a0" stroke-width="2.5" stroke-dasharray="7 4"/>
+<text x="373" y="27" text-anchor="start" fill="#222" font-family="sans-serif" font-size="14">Precursor Ω−</text>
+<polyline points="85.00,52.00 163.57,52.00 320.71,82.00 415.00,100.00 556.43,154.00 572.14,160.00 603.57,178.00 635.00,196.00" fill="none" stroke="#bd4a16" stroke-width="2.5"/>
+<path d="M493 23 h22" stroke="#bd4a16" stroke-width="2.5"/>
+<text x="521" y="27" text-anchor="start" fill="#222" font-family="sans-serif" font-size="14">Product Ω+</text>
+<polyline points="85.00,348.00 163.57,348.00 320.71,305.50 415.00,305.50 556.43,267.25 572.14,267.25 603.57,258.75 635.00,258.75" fill="none" stroke="#237045" stroke-width="2.5"/>
+</svg>

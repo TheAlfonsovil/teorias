@@ -1,0 +1,41 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{fvextra}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+\setlength{\emergencystretch}{2em}
+\title{Supplementary Material: Coulomb insertion at a prescribed electron chemical potential}
+\author{Alfonso Villar Garc\'{\i}a}
+\date{}
+\begin{document}
+\maketitle
+\renewcommand{\thesection}{S.\arabic{section}}
+
+This supplement contains the complete Python script, instructions for reproducing the illustrative charge-switching example in Section 4.2, and its expected output. The script regenerates the SVG source of Figure 1. It uses only the Python standard library. The example is illustrative; the script does not test the analytical results in the manuscript.
+
+\section{Reproduction instructions}\label{reproduction-instructions}
+
+Use Python 3.8 or later. From the manuscript folder, run:
+
+\begin{Verbatim}
+python reproduce.py
+\end{Verbatim}
+
+The command prints the output in Sec.~S.2 and writes \texttt{charge\_switch.svg} in the same folder. Compare standard output with \texttt{reference\_output.txt}. The script uses exact rational arithmetic to find the switches in the four-sector example; it is not a numerical verification of the analytical results.
+
+\section{Reference output}\label{reference-output}
+
+The following is the complete standard output of the script.
+
+\VerbatimInput[fontsize=\small,breaklines=true]{reference_output.txt}
+
+\section{Complete Python source}\label{complete-python-source}
+
+The listing below is the complete contents of the accompanying \texttt{reproduce.py} file.
+
+\VerbatimInput[fontsize=\scriptsize,breaklines=true]{reproduce.py}
+
+\end{document}

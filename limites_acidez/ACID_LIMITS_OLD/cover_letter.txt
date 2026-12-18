@@ -1,0 +1,17 @@
+Dear Editor,
+
+I am pleased to submit the manuscript entitled “The Ultimate Limits of Acidity: A Fundamental Physical Bound from Electronic Stability” for consideration as a Research Article in Foundations of Chemistry.
+
+In this work, I address a foundational question that lies at the intersection of chemistry and physics: whether acidity—understood thermodynamically as proton stabilization—admits an absolute physical bound. While acidity is routinely quantified through empirical and operational scales such as pH or the Hammett acidity function, these measures are inherently relative and do not address the existence of a fundamental limit.
+
+The manuscript develops a theoretical argument showing that proton stabilization is ultimately constrained not by chemical detail, but by the quantum-mechanical stability of the electrons required to neutralize the proton. By analyzing an idealized variational model consistent with the general principles of stability of matter, I show that the deepest possible stabilization of a proton in ordinary matter corresponds to the hydrogenic ground-state energy, thereby fixing a universal lower bound on proton chemical potential. An order-of-magnitude mapping to the Hammett acidity function is provided solely as a conceptual bridge to familiar chemical scales.
+
+The contribution of this work is not experimental, but conceptual: it reframes acidity as a quantity bounded by universal constants and connects chemical acidity scales to fundamental limits arising from quantum mechanics. As such, it is intended as a foundational perspective rather than a report of new data, and I believe it aligns well with the scope and aims of Foundations of Chemistry, which emphasizes conceptual clarity and philosophical depth in chemical theory.
+
+An earlier non–peer-reviewed version of this manuscript has been made available as a working draft in a public repository; the submitted version has been revised and prepared specifically for journal review.
+
+I confirm that this manuscript is original, has not been published elsewhere, and is not under consideration by any other journal. I appreciate your consideration of this submission and would welcome the opportunity for it to be evaluated by the reviewers.
+
+Sincerely,
+
+Alfonso Villar García

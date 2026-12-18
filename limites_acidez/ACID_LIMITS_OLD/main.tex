@@ -1,0 +1,189 @@
+\documentclass[12pt]{article}
+
+% --- Packages ---
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+\onehalfspacing
+
+% --- Title and author ---
+\title{\textbf{The Ultimate Limits of Acidity:\\
+A Fundamental Physical Bound from Electronic Stability}}
+
+\author{Alfonso Villar García\\
+\small Independant Researcher\\
+\small alfvilgar@gmail.com}
+
+\date{20 January 2026}
+
+\begin{document}
+
+\maketitle
+
+% --- Abstract ---
+\begin{abstract}
+We reinterpret acidity as an absolute thermodynamic quantity—the chemical potential associated with proton insertion—and investigate its fundamental physical limits. By analyzing the stability of a proton embedded in an idealized electronic environment, we show that acidity is not an arbitrary chemical property but is bounded by the quantum-mechanical stability of matter. Crucially, the lower bound to proton stabilization is not set by confinement of the proton itself—which is negligible due to its large mass—but by the uncertainty-limited localization of the electrons required to neutralize it. This leads naturally to the hydrogenic ground-state energy (the Rydberg scale) as the absolute lower bound on proton stabilization in ordinary matter. We further provide an order-of-magnitude mapping of this bound onto the Hammett acidity function, suggesting a finite logarithmic dynamic range for acidity of approximately $\Delta H_0 \sim 230$. This value does not represent an experimentally accessible limit, but rather the fundamental energetic bandwidth within which all proton-based chemistry must operate.
+\end{abstract}
+
+\bigskip
+
+% =========================
+\section{Introduction}
+% =========================
+
+Acidity is a central organizing concept in chemistry, traditionally defined operationally through Brønsted--Lowry proton donation or electronically through Lewis acid--base interactions. While these definitions are chemically powerful, they are inherently relative: acidity is always measured with respect to a reference base, solvent, or indicator. Consequently, conventional acidity scales such as pH or the Hammett acidity function ($H_0$) lack an absolute zero.
+
+From a thermodynamic perspective, acidity is most naturally expressed in terms of the proton chemical potential, $\mu_{H^+}$. In practice, chemistry measures only differences in $\mu_{H^+}$, inferred from equilibria involving specific molecular probes. This raises a fundamental question:
+
+\begin{quote}
+Is there an absolute physical lower bound to the chemical potential of a proton in any realizable form of matter?
+\end{quote}
+
+Equivalently, can a proton be stabilized arbitrarily deeply, or is proton stabilization constrained by universal physical laws?
+
+In this work we argue that such a bound exists and is set not by chemistry per se, but by the quantum-mechanical stability of electrons. We show that the maximum possible stabilization of a proton is achieved when it forms a neutral hydrogen atom in its ground state, fixing the lower bound at the Rydberg energy scale.
+
+% ==========================================
+\section{Why Empirical Acidity Scales Cannot Set Absolute Limits}
+% ==========================================
+
+The Hammett acidity function $H_0$ extends acidity measurements into regimes inaccessible to aqueous pH, with superacids such as fluoroantimonic acid reaching $H_0 \approx -28$. Formally, $H_0$ is defined through the equilibrium
+\begin{equation}
+B + H^+ \rightleftharpoons BH^+,
+\end{equation}
+via
+\begin{equation}
+H_0 = pK_{BH^+} + \log \frac{[B]}{[BH^+]}.
+\end{equation}
+
+While extremely useful, $H_0$ is not a state function. It depends on the specific electronic structure of the indicator base, solvation and dielectric effects, and entropic and steric contributions. As a result, $H_0$ measures protonating power relative to a chosen probe, not the absolute energetic depth of proton stabilization.
+
+To address the ultimate limits of acidity, we must therefore abandon specific chemical environments and ask a more abstract question: what is the deepest energy well into which a proton can be placed without violating the stability of matter?
+
+% ==========================================
+\section{Theoretical Framework: Proton Stabilization and Stability of Matter}
+% ==========================================
+
+\subsection{Reference State and Definition}
+
+We define an absolute reference for proton stabilization by assigning zero energy to a free proton in vacuum at infinite separation:
+\begin{equation}
+\mu_{H^+}^{\text{vac}} \equiv 0.
+\end{equation}
+
+Any negative value of $\mu_{H^+}$ then corresponds to stabilization of the proton by interaction with surrounding electrons.
+
+We do not claim that $\mu_{H^+}$ is rigorously defined for an isolated hydrogen atom in the strict thermodynamic sense. Rather, we seek a lower bound on the reversible work required to insert a proton into stable electronic matter. This quantity provides a physically meaningful measure of the ultimate limit of acidity.
+
+\subsection{Variational Thought Experiment}
+
+Consider a proton placed at the origin and stabilized by an idealized negative charge distribution $\rho(r)$ carrying total charge $-e$. This construction is not intended to represent a realizable chemical species, but serves as a variational probe analogous to those used in proofs of the stability of matter.
+
+The total energy functional may be written schematically as
+\begin{equation}
+E[\rho] = T_p + V_{ep}[\rho] + E_{\text{el}}[\rho],
+\end{equation}
+where $T_p$ is the proton kinetic energy, $V_{ep}$ is the electron--proton Coulomb attraction, and $E_{\text{el}}$ is the electronic kinetic and self-interaction energy required to sustain $\rho(r)$.
+
+% ==========================================
+\section{Derivation of the Lower Bound}
+% ==========================================
+
+\subsection{Negligibility of Proton Confinement}
+
+If the proton is localized to a region of size $R$, its kinetic energy is bounded below by the uncertainty principle:
+\begin{equation}
+T_p \gtrsim \frac{\hbar^2}{2 m_p R^2}.
+\end{equation}
+
+Because $m_p \approx 1836\, m_e$, this contribution is negligible at atomic length scales. Thus, proton confinement does not determine the lower bound.
+
+\subsection{Electronic Localization Constraint}
+
+The electrons providing the stabilizing negative charge must themselves be localized within a region of size $R$. Their kinetic energy scales as
+\begin{equation}
+T_e \sim \frac{\hbar^2}{2 m_e R^2},
+\end{equation}
+while the electron--proton Coulomb attraction scales as
+\begin{equation}
+V_{ep} \sim -\frac{e^2}{4\pi\varepsilon_0 R}.
+\end{equation}
+
+The total electronic energy therefore behaves as
+\begin{equation}
+E_e(R) \sim \frac{\hbar^2}{2 m_e R^2} - \frac{e^2}{4\pi\varepsilon_0 R}.
+\end{equation}
+
+Minimization with respect to $R$ yields
+\begin{equation}
+R \sim a_0 = \frac{4\pi\varepsilon_0 \hbar^2}{m_e e^2},
+\end{equation}
+and a minimum energy of order
+\begin{equation}
+E_{\min} \sim -\frac{m_e e^4}{2(4\pi\varepsilon_0)^2\hbar^2} = -1\,\text{Ry}.
+\end{equation}
+
+\subsection{The Hydrogenic Bound}
+
+The deepest possible stabilization of a single proton by ordinary electrons is therefore achieved in the hydrogen atom ground state:
+\begin{equation}
+E_{1s}(\text{H}) = -13.6\,\text{eV}.
+\end{equation}
+
+Any deeper stabilization would require increasing the nuclear charge or introducing heavier leptons, both of which lie outside chemistry. Thus, the Rydberg energy sets a universal lower bound on proton stabilization in chemistry.
+
+% ==========================================
+\section{Energetic Bandwidth of Acidity and Mapping to $H_0$}
+% ==========================================
+
+\subsection{Fundamental Energy Window}
+
+The total energetic range available for proton stabilization is
+\begin{equation}
+0 \ge \Delta E_{H^+} \ge -13.6\,\text{eV}
+\approx -1312\,\text{kJ mol}^{-1}.
+\end{equation}
+
+\subsection{Hammett-Equivalent Scaling}
+
+The Hammett acidity function is related to free energy changes by
+\begin{equation}
+\Delta G = -2.303 RT H_0.
+\end{equation}
+
+At $T = 298\,\text{K}$,
+\begin{equation}
+2.303 RT \approx 5.7\,\text{kJ mol}^{-1}.
+\end{equation}
+
+Expressing the Rydberg energy in Hammett-equivalent units yields
+\begin{equation}
+H_0^{\text{eq}} \sim \frac{1312}{5.7} \approx 2.3 \times 10^2.
+\end{equation}
+
+This quantity should be interpreted solely as an effective logarithmic measure of the energetic bandwidth of proton stabilization.
+
+% =========================
+\section{Conclusion}
+% =========================
+
+By treating acidity as a problem of proton stabilization constrained by the quantum-mechanical stability of electrons, we have identified a fundamental lower bound on proton chemical potential in ordinary matter. This bound is set by the hydrogenic ground-state energy and is independent of chemical detail.
+
+The existence of this bound implies that acidity possesses a finite energetic bandwidth determined by universal constants. The ultimate limit of acidity is therefore not a chemical frontier, but a consequence of the quantum structure of matter itself.
+
+% =========================
+\section*{References}
+% =========================
+
+\begin{enumerate}
+\item E. H. Lieb and R. Seiringer, \textit{The Stability of Matter in Quantum Mechanics}, Cambridge University Press (2010).
+\item L. D. Landau and E. M. Lifshitz, \textit{Quantum Mechanics: Non-Relativistic Theory}, Pergamon Press (1977).
+\item L. P. Hammett and A. J. Deyrup, J. Am. Chem. Soc. \textbf{54}, 2721 (1932).
+\item G. A. Olah, G. K. S. Prakash, and J. Sommer, Science \textbf{206}, 13 (1985).
+\end{enumerate}
+
+\end{document}

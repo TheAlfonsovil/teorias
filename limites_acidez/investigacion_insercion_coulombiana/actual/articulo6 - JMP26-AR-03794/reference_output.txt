@@ -1,0 +1,29 @@
+Young dimension ratios agree with the Casimir weights for all sectors with 1 <= n <= 40.
+| n | S | w_- | w_+ |
+| ---: | ---: | ---: | ---: |
+| 4 | 0 | 0 | 1 |
+| 5 | 1/2 | 2/5 | 3/5 |
+| 8 | 3 | 6/7 | 1/7 |
+| 20 | 9 | 18/19 | 1/19 |
+| 20 | 10 | 1 | 0 |
+(3,1): w(J=0,1,2) = 0, 3/4, 1/4.
+(2,1,1): w(J=0,1,2) = 1/3, 1/4, 5/12.
+Block weights agree with the reflected path count in all sectors through n=12.
+Six particles, S=2: tr(Pi B^k), k=0..4 = 40, 1140, 34920, 1129680, 38044080
+Six particles, S=2: chi_B(t) = (t-42)(t-36)^5(t-27)^16(t^2-54t+624)^9
+lambda=(10, 1, 1): chi_B coefficients (1, -144)
+lambda=(11, 1, 0): chi_B coefficients (1, -132)
+lambda=(9, 2, 1): chi_B coefficients (1, -135)
+lambda=(10, 2, 0): chi_B coefficients (1, -102)
+lambda=(6, 3, 3): chi_B coefficients (1, -120)
+lambda=(7, 3, 2): chi_B coefficients (1, -114)
+lambda=(8, 3, 1): chi_B coefficients (1, -234, 13344)
+lambda=(9, 3, 0): chi_B coefficients (1, -174, 6624)
+lambda=(6, 4, 2): chi_B coefficients (1, -102)
+lambda=(7, 4, 1): chi_B coefficients (1, -204, 9459)
+lambda=(8, 4, 0): chi_B coefficients (1, -102)
+lambda=(5, 5, 2): chi_B coefficients (1, -84)
+lambda=(6, 5, 1): chi_B coefficients (1, -90)
+lambda=(7, 5, 0): chi_B coefficients (1, -174, 7224)
+Weighted spin-three multiplicities: [0, 66, 374, 5665, 5764, 3069, 0]; total 14938
+Spin-one characteristic polynomials verified for (n,S)=(6,2) and (12,3).

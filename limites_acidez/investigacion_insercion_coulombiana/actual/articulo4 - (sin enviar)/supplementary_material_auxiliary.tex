@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\usepackage{upquote}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+\title{Auxiliary Supplementary Material: Coulomb insertion}
+\author{Alfonso Villar Garc\'{\i}a}
+\date{}
+
+\newcommand{\listing}[2][\small]{%
+  \subsection*{\texttt{\detokenize{#2}}}%
+  \VerbatimInput[fontsize=#1]{../#2}}
+
+\begin{document}
+\maketitle
+
+This auxiliary document supplies the complete Python scripts and CSV
+data for the helium-chain pilot and clamped-proton benchmark in
+\emph{Coulomb insertion: Preparation-dependent statistics and geometry}.
+None of these calculations is used in the
+proof of the Born-law occupancy estimate.
+
+\section{Reproduce the reported numerical results}
+
+Save each listing with the relative path shown above it, preserving
+Python indentation and excluding page numbers. No attachment or
+separate archive is required. Run the commands below from the directory
+containing both \texttt{articulo3} and \texttt{articulo4}. The commands
+work in PowerShell and POSIX shells. The numerical environment used for
+the reproducibility check was Python 3.14.0, NumPy 2.4.1, and SciPy 1.17.1.
+To install those package versions in the selected Python environment:
+
+\begin{Verbatim}
+python -m pip install numpy==2.4.1 scipy==1.17.1
+\end{Verbatim}
+
+\begin{Verbatim}
+python -B articulo4/reproduce.py
+python -B articulo4/proton_benchmark/reproduce.py
+python -B articulo4/proton_benchmark/polarized_scan.py
+\end{Verbatim}
+
+The first command recomputes the helium-chain summaries from the
+original scan, refined scan, and helium fragment audit data listed
+below. The other two commands generate the \(s\)-only and polarized
+proton benchmark CSVs on standard output; the listed outputs are
+provided for comparison. Compare rows by geometry, allowing for
+numerical rounding across platforms.
+
+\paragraph{Expected outputs.}
+At \(10{,}000\) K the helium summary gives pure-host and doped nominal
+favorable probabilities of \(3.246251\times10^{-7}\) and \(0.3685168\),
+respectively. The helium-only FCI check changes the \(M=8,\ d=4.5\)
+value from \(+0.007159419\) to \(-0.008942416\) Ha.
+The final two tables of the first command give 90 rows for the
+temperature, size-prior, and spacing-measure sensitivity analysis, and
+12 rows for the exact \(T\to0^+\) and \(T\to\infty\) limits. The nominal
+doped mass exceeds the pure-host mass in all 90 finite-temperature
+rows. The numbers of disjoint sampled-branch enclosures across six
+weight choices, in order of increasing temperature from \(500\) to
+\(10^6\) K, are \(6,6,6,6,6,6,4,4,2,0,0,0,0,0,0\). Under equal size
+weights and spacing quadrature, the zero-temperature limits are 0 and
+\(1/3\), and the common high-temperature limit is 0.1273.
+The \(s\)-only CSV has 30 data rows; the \(4s\) fixed-radius endpoint
+FCI gains are \(0.144926319\) and \(0.208932731\) Ha.
+The polarized CSV has 116 data rows (113 map points and three
+fixed-radius geometries), each with gains at two lobe displacements.
+At \(\delta=0.04\) bohr the fixed-radius endpoint difference is
+about \(0.06775\) Ha.
+
+To regenerate the underlying electronic data, run the three commands
+below for the original scan, the refined scan, and the helium audit,
+respectively. Keep the matching CSVs in the listings for comparison
+rather than overwriting them. The original and refined scans can take
+substantially longer than the summary calculation. These are finite-grid,
+finite-basis calculations; the chain energies are sampled UHF solutions
+rather than certified global minima.
+
+\begin{Verbatim}
+python -B articulo3/followup2_supplement/pilot_defect_hf.py
+python -B articulo4/refine_scan.py
+python -B articulo4/audit_helium.py
+\end{Verbatim}
+
+\section{Complete Python listings}
+
+\listing{articulo4/reproduce.py}
+\listing{articulo4/refine_scan.py}
+\listing{articulo4/audit_helium.py}
+\listing{articulo4/proton_benchmark/reproduce.py}
+\listing{articulo4/proton_benchmark/polarized_scan.py}
+\listing{articulo3/followup2_supplement/pilot_defect_hf.py}
+
+\section{Complete CSV listings}
+
+\listing[{\fontsize{7}{9}\selectfont}]{articulo4/refined_scan.csv}
+\listing{articulo4/helium_audit.csv}
+\listing{articulo4/proton_benchmark/scan.csv}
+\listing[\footnotesize]{articulo4/proton_benchmark/polarized_scan.csv}
+\begin{landscape}
+\listing[{\fontsize{6.8}{9}\selectfont}]{articulo3/followup2_supplement/pilot_defect_hf.csv}
+\end{landscape}
+
+\end{document}
