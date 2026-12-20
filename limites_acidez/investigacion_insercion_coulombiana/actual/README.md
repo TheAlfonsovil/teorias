@@ -6,7 +6,9 @@
 - [Article 2](./articulo2/manuscript.md): higher-charge comparisons and ionization budgets.
 - [Article 3](./articulo3/manuscript.md): fixed-source charge-two reductions and the open local-response estimate.
 - [Article 6](./articulo6/manuscript.md): spin-resolved proton deletion and insertion with exchange symmetry ([reproducibility archive](./articulo6/article6_reproducibility.zip)).
-- [Article 8 draft](./articulo8%20-%20borrador/manuscript.md): exploratory proof program for the uniform charge-two insertion problem; no new uniform bound is claimed.
+- [Article 8 draft](./articulo8%20-%20borrador/manuscript.md): local field coercivity, a sharp-charge sector obstruction, and cavity and nearest-proton screening estimates; uniform insertion remains open.
+- [Article 9 draft](./articulo9%20-%20borrador/manuscript.md): direct and weighted exchange bounds for charge-\(q\) insertion when heavier nuclei carry sufficient charge.
+- [Article 10 draft](./articulo10%20-%20borrador/manuscript.md): low-charge specialization of Article 2's sublinear splitting bound and its helium-in-hydrogen limitation.
 
 ## Geometry and configuration ensembles
 

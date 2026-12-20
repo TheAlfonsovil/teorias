@@ -95,6 +95,8 @@ $$
 
 This is a finite envelope example, not calculated Coulomb data. In either series, the difference between the line for \(N+1\) and that for \(N\) is \(E(N+1)-E(N)-\mu\). Since these differences increase with \(N\), a count between two successive switches is minimal against all counts, by summing the differences to its left or right. The resulting slopes are
 
+Table: Minimizing electron counts in the precursor and product, and the corresponding insertion-gain slope on each open chemical-potential interval (Ha).
+
 | Open interval for \(\mu\) (Ha) | \(N_-\) | \(N_+\) | \(S_{\rm res}'\) |
 | --- | ---: | ---: | ---: |
 | \((-\infty,-1.50)\) | 0 | 0 | 0 |
