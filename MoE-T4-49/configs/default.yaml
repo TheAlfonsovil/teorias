@@ -1,0 +1,22 @@
+experiment:
+  max_ram_gb: 2
+  warn_ram_gb: 1
+  dimensions_m: [16, 128, 256, 512, 1024, 2048, 4096]
+  gate_up: [4096, 3072]
+  down: [1536, 4096]
+  tile_m: 16
+  tile_n: 16
+  tile_k: 32
+  factorization: data/alphatensor_t4_rank49.json
+
+architecture:
+  # Shared logical capacity target with architecture/architecture_spec.yaml.
+  sram_bytes: 131072
+  sram_bandwidth_gb_s: 20000
+  hbm_bandwidth_gb_s: 800
+  tensor_arrays: 1
+  array_m: 16
+  array_n: 16
+  frequency_ghz: 1.5
+  element_bytes: 4
+  macs_per_cycle: 1

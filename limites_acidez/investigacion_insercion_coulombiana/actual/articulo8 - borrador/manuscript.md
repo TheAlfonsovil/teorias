@@ -2,7 +2,7 @@
 
 ## Abstract
 
-We study the local field estimates needed to bound the relaxed insertion gain of a charge-two nucleus in mobile hydrogen. For confined electrons, the source subsystem pays for a regularized Coulomb field and a fixed fraction of electronic kinetic energy uniformly in local occupation. In contrast, an explicit thin-shell trial of cost \(O(n^{9/5})\) rules out a universal quadratic penalty for sharp charge sectors. An empty-cavity estimate bounds the interaction of a separated neutral core by the exterior field in an annulus. Without a separation hypothesis, a pointwise splitting using the nearest proton controls the capped part of the source attraction by electron repulsion and source–proton repulsion, leaving a Coulomb tail of effective charge one and an indirect-energy error. A source-relative radial criterion identifies a separate sufficient pair of bounds. Neither route proves uniform insertion for the mobile Coulomb system.
+We study the local field estimates needed to bound the relaxed insertion gain of a charge-two nucleus in mobile hydrogen. For confined electrons, the source subsystem pays for a regularized Coulomb field and a fixed fraction of electronic kinetic energy uniformly in local occupation. An explicit thin-shell trial of cost \(O(n^{9/5})\) rules out a universal quadratic penalty for sharp charge sectors. A radial layer argument yields the matching \(q^{9/5}\) scale for a functional of the mean enclosed charge and electronic density, but not for the relative many-body energy. An empty-cavity estimate bounds the interaction of a separated neutral core by the exterior field in an annulus. Exact two-sphere averaging isolates the exterior field mode seen by a neutral defect; a corresponding relative-response bound remains conjectural. A smoothed neutral-defect estimate gives a short-range form bound, without establishing its absorption by the precursor spectral gap. None of these estimates proves uniform insertion for the mobile Coulomb system.
 
 ## 1. Model and the insertion observable
 
@@ -222,9 +222,276 @@ D_M-B_M^{\rm cav}\le C_1+2
 \]
 A uniform bound for the actual \(S_2\) would additionally require a uniform reduction of arbitrary near-minimizers to this class with controlled energy error. The cavity estimate therefore supplies a conditional route, not a proof of uniform insertion.
 
-## 8. Scope and references
+## 8. Short-range control and the exterior-response obstruction
 
-The local coercivity estimate and sharp-sector obstruction show what a localization argument must retain: core kinetic control and the possibility of charge compensation across the counting sphere. The cavity and nearest-proton bounds give different field payments, with and without support separation, but neither establishes that the relaxed mobile insertion gain stays bounded in pure hydrogen.
+### 8.1. A charged core leaves a monopole term
+
+Let \(\mu_c\) be a finite signed charge measure supported in \(B_a(y)\), with total charge \(q_c=\mu_c(\mathbb R^3)\), and let \(\mu_f\) be supported outside \(B_{2R+\delta}(y)\), where \(a\le R/2\). Write \(\phi_f=v*\mu_f\) and \(\mu_c^0=\mu_c-q_c\delta_y\). The interaction splits exactly as
+\[
+\mathcal D(\mu_c,\mu_f)
+=q_c\phi_f(y)+\mathcal D(\mu_c^0,\mu_f).
+\tag{13}
+\]
+The second term is the interaction of a neutral measure supported in the core and is bounded by Theorem 3:
+\[
+|\mathcal D(\mu_c^0,\mu_f)|
+\le\sqrt{\frac{48}{7}}\,\|\mu_c^0\|_{\rm TV}
+\frac{a}{R^{3/2}}\sqrt{G_f},
+\qquad G_f=F_f(2R)-F_f(R).
+\]
+The first, monopole term is not controlled by \(G_f\). For example, a spherical shell of nonzero charge outside \(B_{2R+\delta}(y)\) produces a nonzero constant potential inside the shell and zero field in \(B_{2R}(y)\), hence \(G_f=0\) while \(q_c\phi_f(y)\ne0\). Thus the cavity estimate controls the whole core–exterior interaction only when the core is neutral, or when its monopole contribution is controlled separately.
+
+### 8.2. A uniform form bound for the short-range dipole errors
+
+In the decomposition of Section 7 set
+\[
+\mu_0=\sum_{j=1}^M\delta_{R_j}
+-\sum_{i=1}^{M+1}\delta_{x_i},\qquad
+\nu=\delta_y-\delta_z,\qquad
+I=\mathcal D(\nu,\mu_0)=\Phi(y)-\Phi(z).
+\]
+Let \(I_h=\mathcal D(\sigma_h*\nu,\sigma_h*\mu_0)\), \(X_h=\|\sigma_h*\mu_0\|_C^2\), and \(\omega_h=v-K_h\). Denote by \(T_e\) the kinetic form of the \(M+1\) electrons in \(\mu_0\), by \(T_p\) the kinetic form of the \(M\) protons of mass \(m_p\), and by \(V_{pp}\) their pair repulsion.
+
+**Proposition 6 (short-range dipole bound).** For every \(\varepsilon>0\) and \(0<\theta,\lambda<1\), there is a constant \(C_{\varepsilon,\theta,\lambda,h}\), independent of \(M\), such that
+\[
+I\ge-\varepsilon X_h
+-(1-\theta)(T_e+T_p)
+-(1-\lambda)V_{pp}
+-C_{\varepsilon,\theta,\lambda,h}
+\tag{14}
+\]
+as quadratic forms.
+
+*Proof.* Coulomb Cauchy–Schwarz and
+\[
+\|\sigma_h*\nu\|_C^2
+=2\bigl(K_h(0)-K_h(y-z)\bigr)\le2K_h(0)
+\]
+give
+\[
+I_h\ge-\varepsilon X_h-\frac{K_h(0)}{2\varepsilon}.
+\]
+The smearing error is exactly
+\[
+\begin{aligned}
+I-I_h={}&
+\sum_j\bigl[\omega_h(y-R_j)-\omega_h(z-R_j)\bigr]\\
+&-\sum_i\bigl[\omega_h(y-x_i)-\omega_h(z-x_i)\bigr].
+\end{aligned}
+\]
+Since \(\omega_h\ge0\), this is bounded below by
+\(-\sum_j\omega_h(z-R_j)-\sum_i\omega_h(y-x_i)\).
+
+For fixed \(y\), the Lieb–Thirring inequality for the antisymmetric electrons and \(\omega_h\in L^{5/2}(\mathbb R^3)\) imply
+\[
+(1-\theta)T_e-\sum_i\omega_h(y-x_i)\ge-C_{\theta,h},
+\]
+uniformly in their number. For the protons, choose \(a_h\) so that \(\operatorname{supp}\omega_h\subset B_{a_h}(0)\) and put
+\[
+n(z)=\#\{j:|R_j-z|\le2a_h\}.
+\]
+A smooth IMS partition in each proton coordinate, together with \(\omega_h(r)\le r^{-1}\) and the one-body Coulomb lower bound, gives
+\[
+(1-\theta)T_p-\sum_j\omega_h(z-R_j)
+\ge-C_{\theta,h}n(z)
+\]
+as a form inequality, where \(n(z)\) denotes the multiplication operator counting protons in \(B_{2a_h}(z)\). In fact, the inner part of the partition uses
+\[
+-\frac{1-\theta}{2m_p}\Delta_r-\frac1{|r-z|}
+\ge-\frac{m_p}{2(1-\theta)},
+\]
+and the IMS error is supported in \(B_{2a_h}(z)\).
+For each configuration, proton pairs in \(B_{2a_h}(z)\) have separation at most \(4a_h\); hence
+\[
+V_{pp}\ge\frac{n(z)(n(z)-1)}{8a_h}.
+\]
+The quadratic growth on the right absorbs the linear IMS error, so
+\[
+(1-\theta)T_p+(1-\lambda)V_{pp}
+-\sum_j\omega_h(z-R_j)\ge-C_{\theta,\lambda,h}.
+\]
+Combining these estimates proves (14). \(\square\)
+
+There is a complementary algebraic estimate for the smoothed field of a local signed core. For any finite subsets of proton and electron coordinates, let
+\[
+P_{\rm in}=\sum_{R_j\in B_r(y)}\delta_{R_j},\qquad
+E_{\rm in}=\sum_{i:x_i\in B_r(y)}\delta_{x_i},\qquad
+n_p=P_{\rm in}(\mathbb R^3),
+\]
+and define
+\[
+X_{\rm in}=\|\sigma_h*(P_{\rm in}-E_{\rm in})\|_C^2,\qquad
+X_e=\|\sigma_h*(\delta_y-E_{\rm in})\|_C^2.
+\]
+If \(V_{pp}^{\rm in}\) is the repulsion among the protons in \(P_{\rm in}\), then
+\[
+X_{\rm in}\le2X_e+2(n_p+1)K_h(0)+4V_{pp}^{\rm in}.
+\tag{15}
+\]
+Indeed, the triangle inequality squared gives
+\[
+X_{\rm in}\le2X_e+2\|\sigma_h*(P_{\rm in}-\delta_y)\|_C^2,
+\]
+while expansion of the second norm gives
+\[
+\|\sigma_h*(P_{\rm in}-\delta_y)\|_C^2
+=(n_p+1)K_h(0)
++2\sum_{j<k\ {\rm in}}K_h(R_j-R_k)
+-2\sum_{j\ {\rm in}}K_h(R_j-y)
+\le(n_p+1)K_h(0)+2V_{pp}^{\rm in}.
+\]
+This estimate is algebraic; applying the confined-electron coercivity theorem to \(X_e\) in the full mobile Hamiltonian still requires a localization argument and control of the electron–proton cross terms.
+
+Using \(T_z-2|z-y|^{-1}\ge-2\) in (10), Proposition 6 also yields
+\[
+H_2\ge H_1-\varepsilon X_h
+-(1-\theta)(T_e+T_p)
+-(1-\lambda)V_{pp}-C_{\varepsilon,\theta,\lambda,h}.
+\tag{16}
+\]
+This is a valid form estimate, but it does not show that the short-range errors are absorbed by the spectral lower bound for \(H_1\). In particular, \(H_1\ge E_0(M)-C_1\) alone does not control the subtracted kinetic, proton-repulsion, or full-field terms; some can be extensive in \(M\). The earlier claim of uniform absorption is therefore withdrawn. Proposition 6 remains a local form bound, not a comparison proving uniform insertion.
+
+### 8.3. The remaining exterior-response input
+
+If \(|z-y|\le a\le R/2\) and the exterior charges are separated from \(B_{2R+\delta}(y)\), Theorem 3 gives
+\[
+I_{\rm far}\ge
+-2\sqrt{\frac{48}{7}}\frac{a}{R^{3/2}}\sqrt{G_{\rm far}}.
+\]
+For any \(\eta>0\), Young's inequality therefore yields
+\[
+I_{\rm far}\ge-\eta G_{\rm far}
+-\frac{48a^2}{7\eta R^3}.
+\tag{17}
+\]
+A uniform response estimate such as
+\[
+\langle H_1\rangle-E_0(M)+C_R
+\ge\eta\langle G_{\rm far}\rangle
+\tag{18}
+\]
+would absorb this exterior term, but it does not follow from the charge-one spectral bound alone. Nor is a uniform localization \(|z-y|\le a\) for a distinguished electron in a minimizing sequence established here. These are additional hypotheses to prove, not consequences of the cavity theorem or Proposition 6.
+
+### 8.4. Two-sphere averaging and the dipole response mode
+
+Let \(d=|y-z|>2a\), \(\nu=\delta_y-\delta_z\), and let \(\sigma_{y,a}\) and \(\sigma_{z,a}\) be the unit-mass uniform surface measures on the spheres of radius \(a\) centered at \(y\) and \(z\). If \(\mu_f\) is supported outside both closed balls, then its Coulomb potential is harmonic in each ball. The mean-value property gives the exact identity
+\[
+I_f:=\mathcal D(\delta_y-\delta_z,\mu_f)
+=\mathcal D(\sigma_{y,a}-\sigma_{z,a},\mu_f).
+\tag{22}
+\]
+Newton's theorem gives
+\[
+\|\sigma_{y,a}-\sigma_{z,a}\|_C^2
+=\mathcal D(\sigma_{y,a}-\sigma_{z,a},
+\sigma_{y,a}-\sigma_{z,a})
+=2\left(\frac1a-\frac1d\right)\le\frac2a.
+\tag{23}
+\]
+In particular, this neutralized defect has a Coulomb norm bounded independently of the separation \(d\).
+
+If \(\mu_f\) has finite Coulomb energy, Cauchy–Schwarz yields
+\[
+|I_f|^2\le\frac2a\|\mu_f\|_C^2.
+\tag{24}
+\]
+Point-charge measures do not have finite self-energy, so (24) is not directly an estimate on the microscopic precursor. The scalar mode amplitude
+\[
+\mathcal P_a(\mu_f):=
+\frac{|\mathcal D(\sigma_{y,a}-\sigma_{z,a},\mu_f)|^2}
+{\|\sigma_{y,a}-\sigma_{z,a}\|_C^2}
+=\frac{|I_f|^2}{2(1/a-1/d)}
+\tag{25}
+\]
+is nevertheless well-defined when the exterior charges are separated from the two spheres. For finite-energy \(\mu_f\), it is the squared norm of the Coulomb-orthogonal projection onto the span of \(\sigma_{y,a}-\sigma_{z,a}\).
+
+This identifies a weaker response condition than control of the entire exterior field. For states supported on configurations satisfying the separation assumptions above, if a separate argument established, uniformly in \(M\),
+\[
+\langle H_1\rangle-E_0(M)+C_a
+\ge\kappa\langle\mathcal P_a(\mu_f)\rangle,
+\qquad \kappa>0,
+\tag{26}
+\]
+then pointwise completion of the square would give
+\[
+\langle H_1\rangle-E_0(M)+C_a+\langle I_f\rangle
+\ge-\frac{\|\sigma_{y,a}-\sigma_{z,a}\|_C^2}{4\kappa}
+\ge-\frac1{2\kappa a}.
+\]
+Thus only the exterior mode seen by the neutral defect would need an energy budget. Estimate (26) is a proposed response hypothesis, not a consequence of the charge-one spectral bound or a result proved here.
+
+For completeness, the near-particle interaction also has a simple pointwise split. Let \(\mu_{\rm near}\) consist of the proton and electron point charges in \(B_a(y)\cup B_a(z)\). Since \(d>2a\), a proton in \(B_a(y)\) and an electron in \(B_a(z)\) contribute nonnegatively to \(\mathcal D(\nu,\mu_{\rm near})\); the other two signs give
+\[
+\mathcal D(\nu,\mu_{\rm near})
+\ge-\sum_{x_i\in B_a(y)}\frac1{|x_i-y|}
+-\sum_{R_j\in B_a(z)}\frac1{|R_j-z|}.
+\]
+This pointwise inequality does not by itself absorb the remaining singular terms into the mobile Hamiltonian: the proton kinetic localization and the electron–proton interactions still require a form comparison.
+
+## 9. Radial layer cost and limits of the deletion route
+
+The deletion bookkeeping remains exact, even though it does not yield the uniform bound previously claimed. Let \(N=M+2\), set
+\[
+V_{ep}=\sum_{i=1}^N\sum_{j=1}^M\frac1{|x_i-R_j|},\qquad
+E_y=\sum_{i=1}^N\frac1{|x_i-y|},
+\]
+and define
+\[
+D_k^{(2)}
+=T_k+\sum_{i\ne k}\frac1{|x_i-x_k|}
+-\sum_j\frac1{|R_j-x_k|}
+-\frac2{|x_k-y|}.
+\]
+With \(T_e=\sum_iT_i\), \(V_{ee}=\sum_{i<j}|x_i-x_j|^{-1}\), and \(H_e=T_e+V_{ee}-V_{ep}-2E_y\) the electronic Hamiltonian at fixed nuclear positions, direct summation gives
+\[
+\sum_{k=1}^N D_k^{(2)}
+=T_e+2V_{ee}-V_{ep}-2E_y
+=H_e+V_{ee}.
+\tag{19}
+\]
+This identity is useful bookkeeping, but it does not imply a uniform lower bound on the mean deletion contribution. The attempted estimate \(H_e\ge\theta T_e-C_\theta(M+2^{7/3})\), uniform in the nuclear positions, is false: if many unit-charge centers coalesce, the electronic problem sees an effective charge of order \(M\), whose binding energy can scale as \(-M^{7/3}\), not \(-M\). The positive proton–proton term can penalize such configurations in the full mobile Hamiltonian, but the fixed-nuclei estimate cannot discard it. Accordingly, no uniform mean-deletion bound or spectral comparison based on that estimate is claimed here.
+
+There is, however, a rigorous \(9/5\) estimate for the radial mean-field functional. Let \(\rho_e,\rho_p\) be the mean electron and proton number densities relative to the source, and set
+\[
+F_{\rm enc}(r)=2+\int_{B_r}(\rho_p-\rho_e),\qquad q=F_{\rm enc}(a).
+\]
+for a fixed \(a>0\). For \(0<\delta\le a/2\), choose the adjacent layer \(A=(a,a+\delta)\) if \(q\ge0\), and \(A=(a-\delta,a)\) if \(q<0\). Define its radial field energy
+\[
+\mathcal F_A=\frac12\int_A\frac{F_{\rm enc}(r)^2}{r^2}\,dr.
+\]
+There is a constant \(c>0\) such that
+\[
+\mathcal F_A+c_{\rm LT}\int_A\rho_e^{5/3}
+\ge c\min\left\{
+\frac{q^2\delta}{a^2},
+\frac{|q|^{5/3}}{a^{4/3}\delta^{2/3}}
+\right\}.
+\tag{20}
+\]
+Choose \(c_{\rm LT}>0\) as a Lieb–Thirring constant, so that \(c_{\rm LT}\int\rho_e^{5/3}\le T_e\).
+
+*Proof.* If \(|F_{\rm enc}(r)|\ge|q|/2\) throughout \(A\), then \(r\le3a/2\) and
+\[
+\mathcal F_A\ge c\,q^2\delta/a^2.
+\]
+Otherwise, continuity of \(F_{\rm enc}\) gives a point in the layer where its magnitude is less than \(|q|/2\). With the layer chosen on the indicated side of \(a\), the change in enclosed charge then requires at least \(|q|/2\) electrons in \(A\): \(\int_A\rho_e\ge|q|/2\). Since \(|A|\le C a^2\delta\), Hölder's inequality yields
+\[
+\int_A\rho_e^{5/3}
+\ge\frac{(\int_A\rho_e)^{5/3}}{|A|^{2/3}}
+\ge c\,\frac{|q|^{5/3}}{a^{4/3}\delta^{2/3}}.
+\]
+These two alternatives imply (20). Balancing its terms gives \(\delta=a^{2/5}|q|^{-1/5}\), admissible when \(|q|\) is large enough depending on \(a\), and hence
+\[
+\mathcal F_A+T_e\ge c\,a^{-8/5}|q|^{9/5}-C_a.
+\tag{21}
+\]
+For the remaining bounded values of \(|q|\), enlarge \(C_a\); the left-hand side is nonnegative. This proves the radial estimate for either sign of \(q\). \(\square\)
+
+The exponent agrees with the thin-shell scaling in Theorem 2 and rules out the proposed quadratic cost in this radial functional for either sign. It is not a lower bound on the relative spectral excess \(\delta_-\): \(\mathcal F_A\) is formed from mean densities, whereas the Coulomb Hamiltonian contains correlated electron–proton interactions, and the subtraction of \(D_M\) still requires a relative comparison. In particular, (21) alone does not establish a uniform charge-restoration estimate.
+
+## 10. Scope and references
+
+The local coercivity estimate and sharp-sector obstruction show what a localization argument must retain: core kinetic control and the possibility of charge compensation across the counting sphere. The radial \(9/5\) estimate is proved only for the mean-field layer functional, not for the relative many-body energy. The cavity and nearest-proton bounds give different field payments, with and without support separation, but none establishes that the relaxed mobile insertion gain stays bounded in pure hydrogen; the proposed uniform mean-deletion bound is not claimed.
 
 - [Article 1: A Uniform Bound on Proton Insertion](../articulo1%20-%20JMP26-AR-03716/manuscript.md), for the charge-one insertion estimate used in the conditional reduction.
 - [Article 2: Nuclear insertion in mobile Coulomb systems](../articulo2%20-%20JMP26-AR-03728/manuscript.md), for the global comparison and neutral-defect identity.

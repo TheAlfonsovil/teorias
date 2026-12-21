@@ -1,0 +1,98 @@
+architecture:
+  name: MoE-T4-SC1
+  revision: 1
+  status: design_model_not_rtl_validated
+  block_size: 4
+  bilinear_rank: 49
+  frequency_target_mhz: 100
+  frequency_status: engineering_target_not_timing_closed
+
+datapath:
+  precision:
+    input: fp32
+    transform: fp32
+    matrix_product: fp32
+    accumulation: fp32
+    output: fp32
+    bf16_status: exploratory_only_not_approved
+  mac_array:
+    topology: 16x16_outer_product
+    rows: 16
+    columns: 16
+    lanes: 256
+    fp32_macs_per_cycle: 256
+    useful_fp32_flops_per_cycle_peak: 512
+    reduction_values_per_product_tile: 16
+    products_scheduled_sequentially: 49
+  vector_engine:
+    topology: 16x16_elementwise
+    fp32_add_sub_lanes: 256
+    vector_tile_elements_per_cycle: 256
+    shared_for: [transform_u, transform_v, reconstruction_w]
+    coefficient_2_implementation: "two vector add transactions"
+  schedule:
+    transformed_operand_slots: 2
+    partial_product_slots: 2
+    rank_order: ascending_0_to_48
+    products_per_cycle_parallel: 1
+    independent_compute_arrays: 1
+
+tiles:
+  transformed_m: 16
+  transformed_n: 16
+  transformed_k: 16
+  corresponding_original_m: 64
+  corresponding_original_n: 64
+  corresponding_original_k_panel: 64
+  edge_handling: zero_pad_and_mask_invalid_rows_columns
+
+local_storage:
+  capacity_bytes: 131072
+  capacity_kib: 128
+  operand_a_pingpong_bytes: 32768
+  operand_b_pingpong_bytes: 32768
+  transformed_xy_pingpong_bytes: 4096
+  partial_product_pingpong_bytes: 2048
+  output_accumulator_register_file_bytes: 16384
+  coefficient_rom_bytes: 2352
+  scheduler_metadata_bytes: 1024
+  raw_payload_bytes: 91440
+  bank_alignment_and_ecc_margin_fraction: 0.25
+  payload_with_margin_bytes: 114300
+  unallocated_capacity_bytes: 16772
+  note: "Logical capacity estimate; not a compiled SRAM macro or physical area."
+
+memory_interface:
+  external_memory: ddr4_board_memory_for_fpga_prototype
+  custom_asic_phy_in_mvp: false
+  core_dma_width_bits: 512
+  core_dma_clock_mhz: 100
+  modeled_core_bandwidth_bytes_per_cycle: 64
+  modeled_core_bandwidth_gb_s: 6.4
+  external_ddr_example:
+    data_width_bits: 64
+    transfer_rate_mt_s: 3200
+    theoretical_bandwidth_gb_s: 25.6
+    status: example_only_not_a_selected_board_or_measured_rate
+  intermediate_x_y_p_hbm_writes: 0
+  input_reloads_between_output_tiles: true
+
+moe_workload:
+  reference: Qwen3-235B-A22B expert MLP dimensions supplied by project
+  gate_up: {m: "M_e", k: 4096, n: 3072}
+  down: {m: "M_e", k: 1536, n: 4096}
+  backward_down_dactivation: {m: "M_e", k: 4096, n: 1536}
+  backward_down_dweight: {m: 1536, k: "M_e", n: 4096}
+  backward_gate_up_dactivation: {m: "M_e", k: 3072, n: 4096}
+  backward_gate_up_dweight: {m: 4096, k: "M_e", n: 3072}
+  modeled_token_counts: [128, 256, 512, 1024, 2048, 4096]
+  irregular_expert_counts_example: [0, 1, 17, 63, 64, 65, 191]
+  irregular_example_status: synthetic_edge_cases_not_a_measured_token_trace
+  empty_expert_policy: skip_without_dma_or_compute
+  nonlinear_silu_and_elementwise_gate_multiply: outside_mvp_datapath
+
+model_assumptions:
+  physical_area_mm2: unknown_without_pdk_synthesis_and_macro_views
+  power_w: unknown_without_activity_library_and_power_analysis
+  latency: analytical_cycle_model_only
+  energy: not_measured
