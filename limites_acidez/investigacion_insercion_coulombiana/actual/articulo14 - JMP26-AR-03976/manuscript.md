@@ -474,6 +474,8 @@ uniformly on \(I\), proving the iterated cooling-first limit independently.
 
 For \(\mu<0\), write \(S_{\mathrm{res}}=\Omega_--\Omega_+\). Theorems B and C distinguish the following protocols:
 
+Table: Summary of the limiting protocols and insertion gains.
+
 | Protocol | Limit of the gain |
 |---|---|
 | Cool first, then remove walls | \(S_{\mathrm{res}}(\mu)\), finite |

@@ -157,7 +157,7 @@ $$
 
 For the nuclei, in each unit cube containing \(q\ge2\) particles, subdividing each edge into \(\lfloor(q/2)^{1/3}\rfloor\) parts leaves at least \(q/2\) labels accompanied in their subcube. The sum of reciprocal distances is at least \(cq^{4/3}\). Local comparability of \(g\), together with \(q\le\delta' q^{4/3}+C_{\delta'}\), allows us to sum over cubes and pay for the count with an arbitrarily small multiple of \(P\), plus a constant.
 
-For the electrons, use a cutoff equal to one on each unit cube and supported in the triple cube. The Lieb–Thirring inequality applied to the localized electronic density matrix controls the \(5/3\)-moment of the mean count by the localized kinetic energy plus the mean count in the triple cube. The density matrix remains between zero and one. Hölder on the cube, local comparability of \(g\), finite overlap, and Young's inequality with an arbitrary coefficient yield (13); the sum of the maxima of \(g\) over the cubes is \(O(R^3)\).
+For the electrons, use a cutoff equal to one on each unit cube and supported in the triple cube. The Lieb–Thirring inequality [6] applied to the localized electronic density matrix controls the \(5/3\)-moment of the mean count by the localized kinetic energy plus the mean count in the triple cube. The density matrix remains between zero and one. Hölder on the cube, local comparability of \(g\), finite overlap, and Young's inequality with an arbitrary coefficient yield (13); the sum of the maxima of \(g\) over the cubes is \(O(R^3)\).
 
 ## 4 The regular part of the potential
 
@@ -961,4 +961,3 @@ In a sector with \(N_1=13\), necessarily \(N_2=97\). At most 97 of the 100 modes
 4. A. Villar García, “Spin-resolved nuclear deletion and insertion in mobile Coulomb systems,” *Journal of Mathematical Physics*, manuscript JMP26-AR-03794 (under review).
 5. A. Villar García, “Coulomb insertion at a prescribed electron chemical potential,” *Journal of Mathematical Physics*, manuscript JMP26-AR-03796 (under review).
 6. E. H. Lieb and W. E. Thirring, “Inequalities for the moments of the eigenvalues of the Schrödinger Hamiltonian and their relation to Sobolev inequalities,” in *Studies in Mathematical Physics* (Princeton University Press, Princeton, 1976), pp. 269–303.
-7. C. Hainzl, M. Lewin, and J. P. Solovej, “The Thermodynamic Limit of Quantum Coulomb Systems. Part II. Applications,” *Advances in Mathematics* **221**, 488–546 (2009), [doi:10.1016/j.aim.2008.12.011](https://doi.org/10.1016/j.aim.2008.12.011).
